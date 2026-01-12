@@ -1,0 +1,154 @@
+Before running the c++ code you need to install c/c++ extension if you are using vs code.
+then you need to install MSYS2, basically it is a toolchain for c++ that consists of headers and library files which are essential  in writing your code 
+
+C++ Toolchain Explained (Windows • Linux • macOS)
+
+When you run C++ code, a toolchain is involved:
+
+```
+Source Code (.cpp)
+   ↓
+Compiler
+   ↓
+Object Code
+   ↓
+Linker
+   ↓
+Executable (.exe / binary)
+```
+
+Key Terms You Must Know
+1. Compiler (g++, clang++, MSVC)
+What is it?
+
+A compiler converts your human-written C++ code into machine code.
+
+Popular Compilers
+g++ → GNU Compiler Collection (Linux, Windows, macOS)
+clang++ → LLVM compiler (macOS default)
+MSVC → Microsoft compiler (Visual Studio)
+
+Example
+
+```
+g++ main.cpp -o main
+```
+
+---
+
+2. MinGW (Minimal GNU for Windows)
+What is MinGW?
+
+MinGW is a port of GCC for Windows.
+
+Windows does NOT come with:
+g++
+make
+linker
+
+MinGW provides:
+`g++`
+`gcc`
+`ld` (linker)
+
+So Windows can behave like Linux for C++.
+
+When to Use?
+Simple C++ programs
+Competitive programming
+College projects
+
+3. MSYS2 
+
+What is MSYS2?
+
+MSYS2 = Linux-like environment on Windows
+
+It provides:
+GCC / Clang
+Package manager (`pacman`)
+Unix tools (`bash`, `make`, `cmake`)
+
+Think of it as:
+
+>Ubuntu inside Windows (lightweight)**
+
+MSYS2 Components (Important)
+
+| Component   | Meaning                  |
+| ----------- | ------------------------ |
+| MSYS   | POSIX shell layer        |
+| MinGW64 | Native Windows compiler  |
+| UCRT64  | Modern Windows C runtime |
+| pacman  | Package manager          |
+
+ Why MSYS2 is Better than MinGW?
+
+| MinGW         | MSYS2                |
+| ------------- | -------------------- |
+| Manual setup  | Automatic packages   |
+| Old toolchain | Latest GCC / Clang   |
+| Limited libs  | Huge library support |
+
+Industry & open-source preferred
+
+4. Linux Toolchain (build-essential)
+
+What is `build-essential`?
+
+A meta-package that installs everything needed to build C++ programs:
+
+Includes:
+
+* `g++`
+* `gcc`
+* `make`
+* `libc`
+* linker
+
+Linux is a developer-first OS, so setup is easiest.
+
+5.macOS Toolchain (Xcode Command Line Tools)
+
+What is Clang?
+
+Apple uses Clang (LLVM) instead of GCC.
+
+Command:
+
+```bash
+clang++ main.cpp -o main
+./main
+```
+
+Why not GCC on macOS?
+
+Apple stopped shipping GCC
+Clang integrates better with macOS SDK
+
+
+6. Terminal / Shell (cmd, PowerShell, bash)
+
+What is a Shell?
+
+It is how YOU talk to the OS.
+
+| OS      | Shell            |
+| ------- | ---------------- |
+| Windows | cmd / PowerShell |
+| Linux   | bash             |
+| macOS   | zsh              |
+
+One-Line Summary 
+
+| Tool            | Purpose                          |
+| --------------- | -------------------------------- |
+| Compiler        | Converts C++ → Machine code      |
+| MinGW           | GCC for Windows                  |
+| MSYS2           | Linux-like dev system on Windows |
+| build-essential | All C++ tools on Linux           |
+| Clang           | Apple’s C++ compiler             |
+
+
+
+link:-- https://code.visualstudio.com/docs/cpp/config-mingw#_prerequisites
